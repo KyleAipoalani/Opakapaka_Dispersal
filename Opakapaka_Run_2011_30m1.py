@@ -1978,7 +1978,7 @@ kernels = build_kernels(pset)
 
 ofile = pset.ParticleFile(
     name=output_name,
-    outputdt=timedelta(hours=12),
+    outputdt=timedelta(hours=3),
 )
 
 def DeleteParticle(particle, fieldset, time):
