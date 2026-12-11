@@ -439,14 +439,14 @@ print("Depth grid shape:", depth.shape)
 from scipy.ndimage import binary_dilation
 import numpy as np
 
-# select 40–60 m depth band
-habitat_band = (depth <= -40) & (depth >= -60)
+# Select 60–100 m settlement depth band
+habitat_band = (depth <= -60) & (depth >= -100)
 
 # 15 arc-second bathymetry is about 0.463 km per cell
 km_per_cell = 0.463
 
 # use ceil so the buffer is at least 4 km
-buffer_cells = int(np.ceil(6/ km_per_cell))
+buffer_cells = int(np.ceil(4/ km_per_cell))
 
 print("km_per_cell =", km_per_cell)
 print("buffer_cells =", buffer_cells)
@@ -1354,10 +1354,12 @@ fieldset.add_constant("PLD_MAX_SEC", PLD_MAX_DAYS * 86400)
 # In[40]:
 
 
-INITIAL_MORTALITY_RATE = 0.10    # Day 1 = 10%
-MORTALITY_DECAY = 0.90           # Day 2 = 9%, Day 3 = 8.1%, etc.
+INITIAL_MORTALITY_RATE = 0.10
 
-MIN_MORTALITY_RATE = 0.001       # Floor = 0.1%
+# Gradually decrease mortality to 0.1% by day 75
+MORTALITY_DECAY = (0.001 / 0.10) ** (1 / 74)
+
+MIN_MORTALITY_RATE = 0.001
 MAX_MORTALITY_DAY = 180          # Continue through Day 180
 
 print("Initial mortality rate:", INITIAL_MORTALITY_RATE * 100, "%")
